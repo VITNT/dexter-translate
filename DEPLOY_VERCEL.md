@@ -181,7 +181,7 @@ compile for production.
 
 ## Current Dexter deployment
 
-- Frontend: `https://dexter-translate.vercel.app`
+- Frontend: `https://dexter.visott.com` (also served at `https://dexter-translate.vercel.app`)
 - WLASL backend: `https://dexter-wlasl-735462023324.asia-southeast1.run.app`
 - Health: `https://dexter-wlasl-735462023324.asia-southeast1.run.app/health`
 
