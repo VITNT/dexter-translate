@@ -783,13 +783,31 @@ canvas {
 }
 
 .dictionary-category-label {
+    position: relative;
     flex: 0 0 auto;
+    color: #5f6368;
+}
+
+.dictionary-category-label::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 16px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
 }
 
 .dictionary-category-label select {
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
     height: 44px;
     max-width: 190px;
-    padding: 0 34px 0 12px;
+    padding: 0 38px 0 14px;
     border: 1px solid #dadce0;
     border-radius: 10px;
     background-color: white;
@@ -1668,6 +1686,7 @@ body.dark-mode .dictionary-search input {
     color: var(--dex-dark-text);
 }
 
+body.dark-mode .dictionary-category-label,
 body.dark-mode .dictionary-search input::placeholder,
 body.dark-mode .dictionary-search-status,
 body.dark-mode .dictionary-empty-state {
