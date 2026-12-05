@@ -56,6 +56,8 @@ const cslWords = [
   ...entry
 }));
 
+export const featuredCslSigns = new Set(["csl-4", "csl-17", "csl-18"]);
+
 export const signDictionary = {
   asl: [...aslAlphabet, ...aslWords],
   csl: cslWords

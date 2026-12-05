@@ -1,10 +1,20 @@
 import "./globals.css";
-import { siteDescription, siteName, siteUrl } from "../lib/site";
+import StructuredData from "../components/StructuredData";
+import {
+  absoluteUrl,
+  siteAlternateName,
+  siteDescription,
+  siteName,
+  siteTitle,
+  siteUrl
+} from "../lib/site";
+
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 
 export const metadata = {
   metadataBase: siteUrl,
   title: {
-    default: `${siteName} | Sign Language Translation`,
+    default: siteTitle,
     template: `%s | ${siteName}`
   },
   description: siteDescription,
@@ -12,9 +22,13 @@ export const metadata = {
   keywords: [
     "sign language translator",
     "ASL translator",
+    "ASL fingerspelling",
+    "American Sign Language",
     "Cambodian Sign Language",
     "Khmer Sign Language",
-    "sign language dictionary"
+    "CSL",
+    "sign language dictionary",
+    "learn sign language"
   ],
   authors: [{ name: siteName }],
   creator: siteName,
@@ -25,21 +39,52 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName,
-    title: `${siteName} | Sign Language Translation`,
+    locale: "en_US",
+    title: siteTitle,
     description: siteDescription,
     url: "/"
   },
   twitter: {
-    card: "summary",
-    title: `${siteName} | Sign Language Translation`,
+    card: "summary_large_image",
+    title: siteTitle,
     description: siteDescription
-  }
+  },
+  ...(googleSiteVerification && {
+    verification: { google: googleSiteVerification }
+  })
+};
+
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
+      name: siteName,
+      alternateName: siteAlternateName,
+      url: siteUrl.toString(),
+      logo: absoluteUrl("/logo.png")
+    },
+    {
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      name: siteName,
+      alternateName: siteAlternateName,
+      url: siteUrl.toString(),
+      description: siteDescription,
+      inLanguage: ["en", "km"],
+      publisher: { "@id": absoluteUrl("/#organization") }
+    }
+  ]
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <StructuredData data={siteStructuredData} />
+        {children}
+      </body>
     </html>
   );
 }

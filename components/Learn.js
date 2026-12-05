@@ -1,7 +1,24 @@
+import { featuredCslSigns, signDictionary } from "../client/sign-dictionary";
 import Header from "./Header";
+
+// Server-rendered first view of the browse list. client/learn.js replaces it with
+// the same markup once it loads, so crawlers and no-JS readers still get every sign link.
+function SignName({ entry, lang, showTranslation = true }) {
+  return (
+    <>
+      <span className="dict-word" lang={lang}>{entry.word}</span>
+      {showTranslation && entry.translation && <span className="dict-translation">{entry.translation}</span>}
+    </>
+  );
+}
 
 export default function Learn({ initialLanguage }) {
   const isCsl = initialLanguage === "csl";
+  const wordLang = isCsl ? "km" : "en";
+  const entries = signDictionary[initialLanguage];
+  const isPreview = (entry) => (isCsl ? featuredCslSigns.has(entry.id) : entry.category === "Alphabet");
+  const previews = entries.filter(isPreview);
+  const rows = entries.filter((entry) => !isPreview(entry));
 
   return (
     <>
@@ -71,13 +88,30 @@ export default function Learn({ initialLanguage }) {
           </div>
 
           <div className="dictionary-results" id="dictionaryResults">
-            <section className="dictionary-section" id="signPreviews" aria-labelledby="signPreviewsHeading" hidden>
+            <section className="dictionary-section" id="signPreviews" aria-labelledby="signPreviewsHeading" hidden={previews.length === 0}>
               <h2 id="signPreviewsHeading">{isCsl ? "Featured signs" : "ASL alphabet"}</h2>
-              <div className="dictionary-previews" id="signPreviewGrid" />
+              <div className={`dictionary-previews${isCsl ? "" : " dictionary-alphabet"}`} id="signPreviewGrid">
+                {previews.map((entry) => (
+                  <a className="dict-sign-link dict-preview-link" href={`/learn/${encodeURIComponent(entry.id)}`} key={entry.id}>
+                    <article className="dict-card">
+                      <div className="dict-media"><div className="dict-media-frame loading" /></div>
+                      <div className="dict-label"><SignName entry={entry} lang={wordLang} showTranslation={isCsl} /></div>
+                    </article>
+                  </a>
+                ))}
+              </div>
             </section>
-            <section className="dictionary-section" id="signWords" aria-labelledby="signWordsHeading" hidden>
+            <section className="dictionary-section" id="signWords" aria-labelledby="signWordsHeading" hidden={rows.length === 0}>
               <h2 id="signWordsHeading">Words</h2>
-              <ul className="dictionary-word-list" id="signWordList" role="list" />
+              <ul className="dictionary-word-list" id="signWordList" role="list">
+                {rows.map((entry) => (
+                  <li key={entry.id}>
+                    <a className="dict-sign-link dict-word-link" href={`/learn/${encodeURIComponent(entry.id)}`}>
+                      <span className="dict-word-name"><SignName entry={entry} lang={wordLang} /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
             <details className="dict-reference-chart" id="signReferenceChart" hidden>
               <summary>CSL reference chart</summary>

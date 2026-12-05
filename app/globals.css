@@ -1315,6 +1315,14 @@ canvas {
     font-size: 1.125rem;
 }
 
+.sign-detail-summary {
+    max-width: 62ch;
+    margin: 12px 0 0;
+    color: var(--sign-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
 .sign-detail-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
@@ -2922,4 +2930,67 @@ body.dark-mode :is(.auth-field input, .dictionary-search input)::placeholder {
 body.dark-mode :is(a, button, input, select):focus-visible {
     outline: 2px solid var(--dex-dark-accent);
     outline-offset: 3px;
+}
+
+.landing-faq {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 90px 0 20px;
+}
+
+.landing-faq h2 {
+    margin: 0 0 36px;
+    color: #172033;
+    font-size: clamp(30px, 3.4vw, 44px);
+    letter-spacing: -.04em;
+    line-height: 1.1;
+}
+
+.landing-faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 56px;
+}
+
+.landing-faq-list article {
+    padding-top: 24px;
+    border-top: 1px solid #e7ebf0;
+}
+
+.landing-faq-list h3 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 19px;
+    letter-spacing: -.01em;
+}
+
+.landing-faq-list p {
+    margin: 0;
+    color: #5f6b7a;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+body.dark-mode .landing-faq h2,
+body.dark-mode .landing-faq-list h3 {
+    color: var(--dex-dark-text);
+}
+
+body.dark-mode .landing-faq-list p {
+    color: var(--dex-dark-muted);
+}
+
+body.dark-mode .landing-faq-list article {
+    border-color: var(--dex-dark-border);
+}
+
+@media screen and (max-width: 760px) {
+    .landing-faq {
+        width: calc(100% - 32px);
+        padding-top: 64px;
+    }
+
+    .landing-faq-list {
+        grid-template-columns: 1fr;
+    }
 }

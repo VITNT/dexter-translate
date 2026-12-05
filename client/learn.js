@@ -1,6 +1,5 @@
-import { signDictionary } from './sign-dictionary';
-
-const featuredCslSigns = new Set(['csl-4', 'csl-17', 'csl-18']);
+import { featuredCslSigns, signDictionary } from './sign-dictionary';
+import { signDexTitle } from '../lib/site';
 
 let currentLang = 'asl';
 let searchQuery = '';
@@ -31,7 +30,7 @@ function showLanguage(lang, category = 'all') {
 
     const languageCode = isAsl ? 'ASL' : 'CSL';
     document.getElementById('activeLanguageCode').innerText = languageCode;
-    document.title = `SignDex | ${languageCode}`;
+    document.title = signDexTitle(lang);
     const searchInput = document.getElementById('signSearch');
     if (searchInput) {
         searchInput.placeholder = `Search ${languageCode} signs`;
