@@ -1,12 +1,25 @@
 import { signDictionary } from './sign-dictionary';
 
+const featuredCslSigns = new Set(['csl-4', 'csl-17', 'csl-18']);
+
 let currentLang = 'asl';
 let searchQuery = '';
 let selectedCategory = 'all';
 
 window.switchLanguage = function(lang) {
+    const newUrl = new URL(window.location);
+    if (newUrl.searchParams.get('lang') !== lang) {
+        saveFilters();
+        newUrl.searchParams.set('lang', lang);
+        window.history.pushState({}, '', newUrl);
+    }
+    showLanguage(lang);
+    saveFilters();
+};
+
+function showLanguage(lang, category = 'all') {
     currentLang = lang;
-    selectedCategory = 'all';
+    selectedCategory = category;
     const isAsl = lang === 'asl';
 
     const aslTab = document.getElementById('tab-asl');
@@ -25,19 +38,16 @@ window.switchLanguage = function(lang) {
         searchInput.setAttribute('aria-label', `Search ${languageCode} signs`);
     }
 
-    const newUrl = new URL(window.location);
-    newUrl.searchParams.set('lang', lang);
-    window.history.pushState({}, '', newUrl);
     renderCategoryFilter();
     renderDictionary();
-};
+}
 
-window.toggleFlashcardMode = function() {
-    document.getElementById('dictGrid').classList.toggle(
-        'flashcard-active',
-        document.getElementById('flashcardToggle').checked
-    );
-};
+function saveFilters() {
+    window.history.replaceState({
+        ...window.history.state,
+        signDexFilters: { query: searchQuery, category: selectedCategory }
+    }, '');
+}
 
 function renderCategoryFilter() {
     const filter = document.getElementById('categoryFilter');
@@ -53,66 +63,122 @@ function renderCategoryFilter() {
 }
 
 function renderDictionary() {
-    const grid = document.getElementById('dictGrid');
-    grid.innerHTML = '';
     const normalizedQuery = normalizeSearchValue(searchQuery);
-    document.querySelector('.dict-reference-chart')?.remove();
-
-    if (currentLang === 'csl' && !normalizedQuery && selectedCategory === 'all') {
-        const chartCard = document.createElement('div');
-        chartCard.className = 'dict-reference-chart';
-        chartCard.innerHTML = '<img src="/images/csl/csl-reference-chart.png" alt="CSL reference chart">';
-        grid.parentElement.insertBefore(chartCard, grid);
-    }
-
-    for (const entry of signDictionary[currentLang]) {
+    const entries = signDictionary[currentLang].filter((entry) => {
+        if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
+        if (!normalizedQuery) return true;
         const searchableText = [entry.word, entry.translation, entry.category, ...(entry.aliases || [])].join(' ');
-        if (normalizedQuery && !normalizeSearchValue(searchableText).includes(normalizedQuery)) continue;
-        if (selectedCategory !== 'all' && entry.category !== selectedCategory) continue;
+        return normalizeSearchValue(searchableText).includes(normalizedQuery);
+    });
 
-        const card = document.createElement('article');
-        card.className = 'dict-card';
-        card.dataset.word = normalizeSearchValue(entry.word);
-        card.dataset.category = entry.category;
-        card.tabIndex = 0;
-        card.setAttribute('aria-label', `${entry.word}${entry.translation ? ` — ${entry.translation}` : ''}`);
-        card.addEventListener('click', (event) => {
-            if (event.target.closest('a, button')) return;
-            if (!grid.classList.contains('flashcard-active')) return;
-            flipCard(card);
-        });
-        card.addEventListener('keydown', (event) => {
-            if (!grid.classList.contains('flashcard-active') || !['Enter', ' '].includes(event.key)) return;
-            event.preventDefault();
-            flipCard(card);
-        });
+    const flashcardMode = document.getElementById('flashcardToggle').checked;
+    const flashcards = document.getElementById('dictGrid');
+    document.getElementById('dictionaryResults').hidden = flashcardMode;
+    flashcards.hidden = !flashcardMode;
+    flashcards.replaceChildren(...(flashcardMode ? entries.map(createFlashcard) : []));
+    renderBrowseResults(flashcardMode ? [] : entries);
 
-        const stepCount = entry.media.filter((item) => item.type === 'image').length;
-        const typeLabel = entry.media.some((item) => item.type === 'video')
-            ? 'Word'
-            : stepCount > 1
-                ? `${stepCount} steps`
-                : entry.category;
-        card.innerHTML = `
-            <div class="dict-card-inner">
-                <div class="dict-card-front">
-                    <span class="flashcard-text">${escapeHtml(entry.word)}</span>
-                    ${entry.translation ? `<span class="flashcard-hint">${escapeHtml(entry.translation)}</span>` : ''}
-                </div>
-                <div class="dict-card-back">
-                    <div class="dict-media" data-media-count="${entry.media.length}"></div>
-                    <div class="dict-label">
-                        <span class="dict-word">${escapeHtml(entry.word)}</span>
-                        ${entry.translation ? `<span class="dict-translation">${escapeHtml(entry.translation)}</span>` : ''}
-                        <span class="dict-media-badge">${escapeHtml(typeLabel)}</span>
-                    </div>
-                </div>
-            </div>`;
-        grid.appendChild(card);
-        loadEntryMedia(card, entry.media, updateSearchResultsStatus);
+    document.getElementById('signReferenceChart').hidden =
+        flashcardMode || currentLang !== 'csl' || Boolean(normalizedQuery) || selectedCategory !== 'all';
+    updateSearchResultsStatus(entries.length);
+}
+
+function renderBrowseResults(entries) {
+    const isAsl = currentLang === 'asl';
+    const previewGrid = document.getElementById('signPreviewGrid');
+    const wordList = document.getElementById('signWordList');
+    const previews = [];
+    const rows = [];
+
+    for (const entry of entries) {
+        const showPreview = isAsl ? entry.category === 'Alphabet' : featuredCslSigns.has(entry.id);
+        if (showPreview) {
+            previews.push(createSignPreview(entry));
+        } else {
+            rows.push(createWordRow(entry));
+        }
     }
 
-    updateSearchResultsStatus();
+    previewGrid.classList.toggle('dictionary-alphabet', isAsl);
+    previewGrid.replaceChildren(...previews);
+    wordList.replaceChildren(...rows);
+    document.getElementById('signPreviewsHeading').textContent = isAsl ? 'ASL alphabet' : 'Featured signs';
+    document.getElementById('signPreviews').hidden = previews.length === 0;
+    document.getElementById('signWords').hidden = rows.length === 0;
+}
+
+function createSignLink(entry, className) {
+    const link = document.createElement('a');
+    link.className = `dict-sign-link ${className}`;
+    link.href = `/learn/${encodeURIComponent(entry.id)}`;
+    link.addEventListener('click', saveFilters);
+    return link;
+}
+
+function signName(entry, showTranslation = true) {
+    const wordLanguage = currentLang === 'csl' ? 'km' : 'en';
+    return `
+        <span class="dict-word" lang="${wordLanguage}">${escapeHtml(entry.word)}</span>
+        ${showTranslation && entry.translation
+            ? `<span class="dict-translation">${escapeHtml(entry.translation)}</span>`
+            : ''}`;
+}
+
+function createSignPreview(entry) {
+    const link = createSignLink(entry, 'dict-preview-link');
+    link.innerHTML = `
+        <article class="dict-card">
+            <div class="dict-media"></div>
+            <div class="dict-label">${signName(entry, currentLang === 'csl')}</div>
+        </article>`;
+    loadEntryMedia({ container: link.querySelector('.dict-media'), media: entry.media });
+    return link;
+}
+
+function createWordRow(entry) {
+    const row = document.createElement('li');
+    const link = createSignLink(entry, 'dict-word-link');
+    link.innerHTML = `<span class="dict-word-name">${signName(entry)}</span>`;
+    row.appendChild(link);
+    return row;
+}
+
+function createFlashcard(entry) {
+    const card = document.createElement('article');
+    const label = `${entry.word}${entry.translation ? ` — ${entry.translation}` : ''}`;
+    card.className = 'dict-card';
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', label);
+    card.addEventListener('click', () => flipCard(card));
+    card.addEventListener('keydown', (event) => {
+        if (!['Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        flipCard(card);
+    });
+
+    const stepCount = entry.media.filter((item) => item.type === 'image').length;
+    const typeLabel = entry.media.some((item) => item.type === 'video')
+        ? 'Word'
+        : stepCount > 1
+            ? `${stepCount} steps`
+            : entry.category;
+    const wordLanguage = currentLang === 'csl' ? 'km' : 'en';
+    card.innerHTML = `
+        <div class="dict-card-inner">
+            <div class="dict-card-front">
+                <span class="flashcard-text" lang="${wordLanguage}">${escapeHtml(entry.word)}</span>
+                ${entry.translation ? `<span class="flashcard-hint">${escapeHtml(entry.translation)}</span>` : ''}
+            </div>
+            <div class="dict-card-back">
+                <div class="dict-media"></div>
+                <div class="dict-label">
+                    ${signName(entry)}
+                    <span class="dict-media-badge">${escapeHtml(typeLabel)}</span>
+                </div>
+            </div>
+        </div>`;
+    loadEntryMedia({ container: card.querySelector('.dict-media'), media: entry.media, label, flashcard: true });
+    return card;
 }
 
 function flipCard(card) {
@@ -121,48 +187,54 @@ function flipCard(card) {
     if (!wasFlipped) card.classList.add('flipped');
 }
 
-function loadEntryMedia(card, media, onUnavailable) {
-    const container = card.querySelector('.dict-media');
-    let failedCount = 0;
+function loadEntryMedia({ container, media, label, flashcard = false }) {
+    const videos = media.filter((item) => item.type === 'video');
+    const images = media.filter((item) => item.type === 'image');
+    const previews = flashcard ? [...videos, ...images] : [...images, ...videos];
+    const frame = document.createElement('div');
+    frame.className = 'dict-media-frame loading';
+    container.appendChild(frame);
 
-    for (const item of media) {
-        const frame = document.createElement('div');
-        frame.className = 'dict-media-frame loading';
-
-        const markLoaded = () => frame.classList.remove('loading');
-        const markUnavailable = () => {
-            failedCount += 1;
-            frame.remove();
-            if (failedCount === media.length) {
-                card.remove();
-                onUnavailable?.();
-            }
-        };
-
-        if (item.type === 'video') {
-            const element = document.createElement('video');
-            element.src = item.src;
-            element.autoplay = true;
-            element.loop = true;
-            element.muted = true;
-            element.playsInline = true;
-            element.preload = 'metadata';
-            element.setAttribute('aria-label', `${card.getAttribute('aria-label')} sign demonstration`);
-            element.addEventListener('loadeddata', markLoaded, { once: true });
-            element.addEventListener('error', markUnavailable, { once: true });
-            frame.appendChild(element);
-        } else {
-            const element = document.createElement('img');
-            element.src = item.src;
-            element.alt = `${card.getAttribute('aria-label')} sign${media.length > 1 ? ' step' : ''}`;
-            element.loading = 'lazy';
-            element.addEventListener('load', markLoaded, { once: true });
-            element.addEventListener('error', markUnavailable, { once: true });
-            frame.appendChild(element);
+    function loadPreview(index) {
+        const item = previews[index];
+        if (!item) {
+            frame.classList.remove('loading');
+            frame.textContent = 'Preview unavailable';
+            return;
         }
 
-        container.appendChild(frame);
+        frame.classList.add('loading');
+        const markLoaded = () => frame.classList.remove('loading');
+        let element;
+
+        if (item.type === 'video') {
+            element = document.createElement('video');
+            element.width = item.width;
+            element.height = item.height;
+            element.autoplay = flashcard || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            element.loop = flashcard;
+            element.muted = true;
+            element.playsInline = true;
+            element.preload = flashcard ? 'metadata' : 'auto';
+            if (label) {
+                element.setAttribute('aria-label', `${label} sign demonstration`);
+            } else {
+                element.setAttribute('aria-hidden', 'true');
+            }
+            element.addEventListener('loadeddata', markLoaded, { once: true });
+        } else {
+            element = document.createElement('img');
+            element.alt = label ? `${label} sign reference` : '';
+            element.loading = 'lazy';
+            element.addEventListener('load', markLoaded, { once: true });
+        }
+
+        element.addEventListener('error', () => loadPreview(index + 1), { once: true });
+        frame.replaceChildren(element);
+        element.src = item.src;
     }
+
+    loadPreview(0);
 }
 
 function normalizeSearchValue(value) {
@@ -178,13 +250,10 @@ function escapeHtml(value) {
         .replaceAll("'", '&#039;');
 }
 
-function updateSearchResultsStatus() {
-    const grid = document.getElementById('dictGrid');
+function updateSearchResultsStatus(resultCount) {
     const status = document.getElementById('searchResultsStatus');
     const emptyState = document.getElementById('dictionaryEmptyState');
-    if (!grid || !status || !emptyState) return;
 
-    const resultCount = grid.querySelectorAll('.dict-card').length;
     const languageCode = currentLang.toUpperCase();
     const trimmedQuery = searchQuery.trim();
     const filterSuffix = selectedCategory === 'all' ? '' : ` in ${selectedCategory}`;
@@ -195,7 +264,7 @@ function updateSearchResultsStatus() {
 }
 
 function initializeLearnPage() {
-    document.getElementById('flashcardToggle')?.addEventListener('change', window.toggleFlashcardMode);
+    document.getElementById('flashcardToggle')?.addEventListener('change', renderDictionary);
     document.getElementById('tab-asl')?.addEventListener('click', () => window.switchLanguage('asl'));
     document.getElementById('tab-csl')?.addEventListener('click', () => window.switchLanguage('csl'));
     const categoryFilter = document.getElementById('categoryFilter');
@@ -215,8 +284,15 @@ function initializeLearnPage() {
         renderDictionary();
     });
 
-    const requestedLang = new URLSearchParams(window.location.search).get('lang');
-    window.switchLanguage(requestedLang === 'csl' ? 'csl' : 'asl');
+    const showLanguageFromUrl = () => {
+        const requestedLang = new URLSearchParams(window.location.search).get('lang');
+        const filters = window.history.state?.signDexFilters;
+        searchQuery = filters?.query || '';
+        if (searchInput) searchInput.value = searchQuery;
+        showLanguage(requestedLang === 'csl' ? 'csl' : 'asl', filters?.category);
+    };
+    window.addEventListener('popstate', showLanguageFromUrl);
+    showLanguageFromUrl();
 }
 
 if (document.readyState === 'loading') {

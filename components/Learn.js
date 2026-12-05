@@ -22,10 +22,10 @@ export default function Learn({ initialLanguage }) {
                 </div>
               </div>
               <label className="flashcard-switch-wrapper">
-                <div className="custom-switch">
+                <span className="custom-switch">
                   <input type="checkbox" id="flashcardToggle" />
                   <span className="slider" />
-                </div>
+                </span>
                 Flashcard Mode
               </label>
             </div>
@@ -70,7 +70,21 @@ export default function Learn({ initialLanguage }) {
             <p className="dictionary-search-status" id="searchResultsStatus" role="status" aria-live="polite" />
           </div>
 
-          <div className="dictionary-grid" id="dictGrid" />
+          <div className="dictionary-results" id="dictionaryResults">
+            <section className="dictionary-section" id="signPreviews" aria-labelledby="signPreviewsHeading" hidden>
+              <h2 id="signPreviewsHeading">{isCsl ? "Featured signs" : "ASL alphabet"}</h2>
+              <div className="dictionary-previews" id="signPreviewGrid" />
+            </section>
+            <section className="dictionary-section" id="signWords" aria-labelledby="signWordsHeading" hidden>
+              <h2 id="signWordsHeading">Words</h2>
+              <ul className="dictionary-word-list" id="signWordList" role="list" />
+            </section>
+            <details className="dict-reference-chart" id="signReferenceChart" hidden>
+              <summary>CSL reference chart</summary>
+              <img src="/images/csl/csl-reference-chart.png" alt="CSL reference chart" loading="lazy" />
+            </details>
+          </div>
+          <div className="dictionary-grid flashcard-active" id="dictGrid" hidden />
           <div className="dictionary-empty-state" id="dictionaryEmptyState" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="m20.4 19-4.7-4.7a7 7 0 1 0-1.4 1.4l4.7 4.7a1 1 0 0 0 1.4-1.4ZM5 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" />

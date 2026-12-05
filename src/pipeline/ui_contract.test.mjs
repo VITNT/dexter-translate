@@ -185,7 +185,7 @@ assert.match(translatorHtml, /id=["']backspaceWordBtn["']/, "Translator must exp
 assert.match(translatorScript, /backspaceWordBtn[^\n]+window\.backspaceWord/, "Backspace control must bind its handler.");
 assert.match(translatorScript, /window\.backspaceWord\s*=\s*function/, "Backspace control must have a callable handler.");
 assert.match(translatorScript, /sentenceBuilderDisplay\.lastChild\?\.remove\(\)/, "Backspace must remove the latest recognized item.");
-assert.match(learnScript, /card\.remove\(\)/, "Learn cards must disappear when every image candidate fails.");
+assert.match(learnScript, /frame\.textContent = 'Preview unavailable'/, "SignDex must leave the sign accessible if its preview fails.");
 assert.doesNotMatch(learnScript, /Reference image unavailable/, "Learn must not display obsolete pictureless cards.");
 assert.match(learnScript, /item\.type === 'video'/, "SignDex must render motion-based sign references as video.");
 assert.match(learnScript, /\? 'Word'/, "Motion-based sign cards must be labeled as words instead of videos.");
@@ -197,7 +197,7 @@ assert.match(learnMarkup, /id=["']categoryFilter["']/, "SignDex must expose a ca
 assert.match(learnMarkup, /id=["']searchResultsStatus["'][\s\S]*aria-live=["']polite["']/, "Sign search must announce result counts.");
 assert.match(learnMarkup, /id=["']dictionaryEmptyState["']/, "Sign search must expose an empty state.");
 assert.doesNotMatch(learnMarkup, /id=["']flashcardToggle["'][^>]+defaultChecked/, "Flashcard mode must be off by default.");
-assert.match(learnMarkup, /className=["']dictionary-grid["'] id=["']dictGrid["']/, "SignDex must initially render in normal image mode.");
+assert.match(learnMarkup, /id=["']dictGrid["'] hidden/, "SignDex must hide the flashcard grid by default.");
 assert.match(learnScript, /normalizeSearchValue\(searchableText\)\.includes\(normalizedQuery\)/, "Sign search must filter normalized labels.");
 assert.match(learnScript, /event\.key !== 'Escape'/, "Escape must clear sign search.");
 
