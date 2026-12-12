@@ -1,6 +1,5 @@
 import Header from "../components/Header";
 import StructuredData from "../components/StructuredData";
-import { getSession } from "../lib/auth";
 import { signDictionary } from "../client/sign-dictionary";
 import { absoluteUrl, siteDescription, siteName, siteTitle, siteUrl } from "../lib/site";
 
@@ -45,10 +44,9 @@ const faqs = [
   }
 ];
 
-export default async function HomePage() {
-  const session = await getSession();
+export default function HomePage() {
   const primaryHref = "/translate";
-  const primaryLabel = session ? "Open translator" : "Try the translator";
+  const primaryLabel = "Open translator";
 
   return (
     <>
