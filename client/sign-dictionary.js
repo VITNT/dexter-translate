@@ -22,6 +22,8 @@ const aslWords = [
 const CSL_MEDIA_BASE_URL = "https://pub-73fbcf005cdd455c8aacb9fae028092a.r2.dev/signs/csl";
 const cslVideo = (file, { width = 720, height = 1280, signer } = {}) =>
   video(`${CSL_MEDIA_BASE_URL}/${file}`, { width, height, signer });
+// The family signs were filmed in landscape.
+const familyVideo = (file) => cslVideo(file, { width: 848, height: 464 });
 
 const cslWords = [
   { id: "csl-1", word: "កម្ពុជា", translation: "Cambodia", media: [image("/images/csl/កម្ពុជា.gif")] },
@@ -70,7 +72,21 @@ const cslWords = [
   { id: "csl-44", word: "ឆ្នាំណា", translation: "Which year?", aliases: ["which year", "year"], media: [cslVideo("which_year.mp4")] },
   { id: "csl-45", word: "នរណា", translation: "Who?", aliases: ["who", "អ្នកណា"], media: [cslVideo("who.mp4")] },
   { id: "csl-46", word: "ហេតុអ្វី", translation: "Why?", aliases: ["why", "ហេតុអី"], media: [cslVideo("why.mp4")] },
-  { id: "csl-47", word: "ការងារ", translation: "Work", aliases: ["job", "ធ្វើការ"], media: [cslVideo("work.mp4")] }
+  { id: "csl-47", word: "ការងារ", translation: "Work", aliases: ["job", "ធ្វើការ"], media: [cslVideo("work.mp4")] },
+  { id: "csl-48", word: "គ្រួសារ", translation: "Family", aliases: [], media: [familyVideo("family.mp4")] },
+  { id: "csl-49", word: "ឪពុក", translation: "Dad", aliases: ["father", "ប៉ា"], media: [familyVideo("dad.mp4")] },
+  { id: "csl-50", word: "ម្តាយ", translation: "Mom", aliases: ["mother", "ម៉ាក់"], media: [familyVideo("mom.mp4")] },
+  { id: "csl-51", word: "ឪពុកម្តាយ", translation: "Parents", aliases: ["parent"], media: [familyVideo("parents.mp4")] },
+  { id: "csl-52", word: "កូន", translation: "Child", aliases: ["kid", "children"], media: [familyVideo("child.mp4")] },
+  { id: "csl-53", word: "កូនប្រុស", translation: "Son", aliases: [], media: [familyVideo("son.mp4")] },
+  { id: "csl-54", word: "ទារក", translation: "Baby", aliases: ["infant", "កូនង៉ែត"], media: [familyVideo("baby.mp4")] },
+  { id: "csl-55", word: "បងប្អូន", translation: "Siblings", aliases: ["brother", "sister", "sibling"], media: [familyVideo("siblings.mp4")] },
+  { id: "csl-56", word: "ប្តី", translation: "Husband", aliases: [], media: [familyVideo("husband.mp4")] },
+  { id: "csl-57", word: "ប្រពន្ធ", translation: "Wife", aliases: ["ភរិយា"], media: [familyVideo("wife.mp4")] },
+  { id: "csl-58", word: "ភ្ជាប់ពាក្យ", translation: "Engaged", aliases: ["engage", "engagement"], media: [familyVideo("engage.mp4")] },
+  { id: "csl-59", word: "រៀបការ", translation: "Married", aliases: ["marry", "wedding", "រៀបអាពាហ៍ពិពាហ៍"], media: [familyVideo("married.mp4")] },
+  { id: "csl-60", word: "លែងលះ", translation: "Divorce", aliases: ["divorced"], media: [familyVideo("divorce.mp4")] },
+  { id: "csl-61", word: "មានផ្ទៃពោះ", translation: "Pregnant", aliases: ["pregnancy", "ពពោះ"], media: [familyVideo("pregnant.mp4")] }
 ].map((entry) => ({
   category: "CSL",
   aliases: [],
