@@ -1479,21 +1479,22 @@ canvas {
 /* --- DARK MODE OVERRIDES --- */
 body.dark-mode {
     color-scheme: dark;
-    --dex-dark-page: #17191d;
-    --dex-dark-surface: #24272c;
-    --dex-dark-raised: #30353d;
-    --dex-dark-border: #414854;
-    --dex-dark-text: #edf2f8;
-    --dex-dark-muted: #b4bfce;
-    --dex-dark-accent: #8ab4f8;
+    /* Neutral greys on near-black, so the only colour is the accent. */
+    --dex-dark-page: #0a0a0a;
+    --dex-dark-surface: #161616;
+    --dex-dark-raised: #222222;
+    --dex-dark-border: #2a2a2a;
+    --dex-dark-text: #f5f5f5;
+    --dex-dark-muted: #a1a1a1;
+    --dex-dark-accent: #4cb8ff;
     background-color: var(--dex-dark-page);
     color: var(--dex-dark-text);
 }
 
 body.dark-mode .dex-header {
     background-color: var(--dex-dark-page);
-    border-bottom: 1px solid rgba(60, 64, 67, 0.4);
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid var(--dex-dark-border);
+    box-shadow: none;
 }
 
 body.dark-mode .dex-box {
@@ -1572,7 +1573,7 @@ body.dark-mode .dex-btn-translate {
 
 body.dark-mode .dex-btn-primary:hover,
 body.dark-mode .dex-btn-translate:hover {
-    background-color: #aecbfa;
+    background-color: #86ceff;
 }
 
 body.dark-mode .debug-panel {
@@ -1624,7 +1625,7 @@ body.dark-mode .dex-nav-item {
 body.dark-mode .dex-nav-item:hover,
 body.dark-mode .dex-nav-item.active {
     color: var(--dex-dark-accent);
-    background-color: rgba(138, 180, 248, 0.08);
+    background-color: rgba(76, 184, 255, 0.12);
 }
 
 body.dark-mode .dex-nav-dropdown-content {
@@ -2866,18 +2867,14 @@ body.dark-mode :is(.landing-eyebrow, .auth-kicker, .landing-hero h1 em, .landing
     color: var(--dex-dark-accent);
 }
 
-body.dark-mode .landing-eyebrow > span {
-    background: var(--dex-dark-accent);
-}
-
-body.dark-mode :is(.dex-header-cta, .landing-primary, .landing-cta-band > a, .auth-submit, .account-primary) {
-    background: var(--dex-dark-accent);
+body.dark-mode :is(.dex-header-cta, .auth-submit, .account-primary) {
+    background: var(--dex-dark-text);
     color: var(--dex-dark-page);
     box-shadow: none;
 }
 
-body.dark-mode :is(.dex-header-cta, .landing-primary, .landing-cta-band > a, .auth-submit, .account-primary):hover {
-    background: #aecbfa;
+body.dark-mode :is(.dex-header-cta, .auth-submit, .account-primary):hover {
+    background: #d4d4d4;
     box-shadow: none;
 }
 
