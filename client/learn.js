@@ -29,7 +29,6 @@ function showLanguage(lang, category = 'all') {
     cslTab.setAttribute('aria-pressed', String(!isAsl));
 
     const languageCode = isAsl ? 'ASL' : 'CSL';
-    document.getElementById('activeLanguageCode').innerText = languageCode;
     document.title = signDexTitle(lang);
     const searchInput = document.getElementById('signSearch');
     if (searchInput) {

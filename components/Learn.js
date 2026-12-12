@@ -23,43 +23,31 @@ export default function Learn({ initialLanguage }) {
   return (
     <>
       <Header activePage="learn" />
-      <main className="dex-main">
+      <main className="learn-main">
         <div className="dictionary-container">
           <div className="dictionary-header">
             <div className="dictionary-heading">
-              <div className="dictionary-title-row">
-                <h1 className="dictionary-title">SignDex</h1>
-                <div
-                  className="dictionary-language-indicator"
-                  id="languageIndicator"
-                  role="status"
-                  aria-live="polite"
-                >
-                  <span id="activeLanguageCode">{isCsl ? "CSL" : "ASL"}</span>
-                </div>
-              </div>
-              <label className="flashcard-switch-wrapper">
-                <span className="custom-switch">
-                  <input type="checkbox" id="flashcardToggle" />
-                  <span className="slider" />
-                </span>
-                Flashcard Mode
-              </label>
+              <h1 className="dictionary-title">Sign<span>Dex</span></h1>
+              <p className="dictionary-search-status" id="searchResultsStatus" role="status" aria-live="polite">
+                {entries.length} {isCsl ? "CSL" : "ASL"} signs
+              </p>
             </div>
-            <div className="dictionary-tabs">
+            <div className="dictionary-tabs" role="group" aria-label="Sign language">
               <button
                 className={`dict-tab${isCsl ? "" : " active"}`}
                 id="tab-asl"
                 aria-pressed={isCsl ? "false" : "true"}
               >
-                ASL
+                <span>American Sign Language</span>
+                <abbr title="American Sign Language">ASL</abbr>
               </button>
               <button
                 className={`dict-tab${isCsl ? " active" : ""}`}
                 id="tab-csl"
                 aria-pressed={isCsl ? "true" : "false"}
               >
-                CSL
+                <span>Cambodian Sign Language</span>
+                <abbr title="Cambodian Sign Language">CSL</abbr>
               </button>
             </div>
           </div>
@@ -84,7 +72,13 @@ export default function Learn({ initialLanguage }) {
                 <option value="all">All categories</option>
               </select>
             </label>
-            <p className="dictionary-search-status" id="searchResultsStatus" role="status" aria-live="polite" />
+            <label className="flashcard-switch-wrapper">
+              <span className="custom-switch">
+                <input type="checkbox" id="flashcardToggle" />
+                <span className="slider" />
+              </span>
+              Flashcards
+            </label>
           </div>
 
           <div className="dictionary-results" id="dictionaryResults">
