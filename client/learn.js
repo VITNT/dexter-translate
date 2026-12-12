@@ -66,6 +66,9 @@ function renderDictionary() {
     const entries = signDictionary[currentLang].filter((entry) => {
         if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
         if (!normalizedQuery) return true;
+        if (currentLang === 'asl' && /^[a-z]$/.test(normalizedQuery)) {
+            return entry.word.toLowerCase() === normalizedQuery;
+        }
         const searchableText = [entry.word, entry.translation, entry.category, ...(entry.aliases || [])].join(' ');
         return normalizeSearchValue(searchableText).includes(normalizedQuery);
     });
@@ -284,9 +287,10 @@ function initializeLearnPage() {
     });
 
     const showLanguageFromUrl = () => {
-        const requestedLang = new URLSearchParams(window.location.search).get('lang');
+        const params = new URLSearchParams(window.location.search);
+        const requestedLang = params.get('lang');
         const filters = window.history.state?.signDexFilters;
-        searchQuery = filters?.query || '';
+        searchQuery = filters?.query ?? params.get('q') ?? '';
         if (searchInput) searchInput.value = searchQuery;
         showLanguage(requestedLang === 'csl' ? 'csl' : 'asl', filters?.category);
     };
