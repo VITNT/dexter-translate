@@ -6,7 +6,7 @@ export default function HeaderClient({ activePage, user }) {
   const [learnOpen, setLearnOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const learnMenu = useRef(null);
-  const primaryPage = ["home", "translate", "learn"].includes(activePage);
+  const primaryPage = ["home", "translate", "learn", "guide"].includes(activePage);
 
   useEffect(() => {
     if (localStorage.getItem("darkMode") === "true") {

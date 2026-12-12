@@ -5,7 +5,7 @@ import "./guides.css";
 export default function GuideLayout({ children }) {
   return (
     <>
-      <Header />
+      <Header activePage="guide" />
       <main className="landing-main guide">
         <article>{children}</article>
         <nav aria-label="Dexter guides">
