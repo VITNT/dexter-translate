@@ -6,6 +6,7 @@ export default function HeaderClient({ activePage, user }) {
   const [learnOpen, setLearnOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const learnMenu = useRef(null);
+  const primaryPage = ["home", "translate", "learn"].includes(activePage);
 
   useEffect(() => {
     if (localStorage.getItem("darkMode") === "true") {
@@ -36,7 +37,7 @@ export default function HeaderClient({ activePage, user }) {
   }
 
   return (
-    <header className="dex-header">
+    <header className={primaryPage ? "dex-header dex-header-primary" : "dex-header"}>
       <a className="dex-logo dex-logo-link" href="/" aria-label="Dexter home">
         <img className="dex-logo-light" src="/logo.png" alt="" width="64" height="64" />
         <img className="dex-logo-dark" src="/logo-dark.png" alt="" width="64" height="64" />

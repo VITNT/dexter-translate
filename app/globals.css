@@ -2542,8 +2542,9 @@ body.dark-mode :is(a, button, input, select):focus-visible {
     outline-offset: 3px;
 }
 
-/* Landing page */
-body:has(.landing-main) {
+/* Primary navigation and landing page */
+body:has(.landing-main),
+.dex-header-primary {
     --paper: #fff;
     --ink: #191919;
     --muted: #606060;
@@ -2552,11 +2553,10 @@ body:has(.landing-main) {
     --brand: #0966d8;
     --demo: #e5f1ff;
     --alphabet: #deede4;
-    background: var(--paper);
-    color: var(--ink);
 }
 
-body.dark-mode:has(.landing-main) {
+body.dark-mode:has(.landing-main),
+body.dark-mode .dex-header-primary {
     --paper: #080808;
     --ink: #fafafa;
     --muted: #b4b4b4;
@@ -2567,45 +2567,55 @@ body.dark-mode:has(.landing-main) {
     --alphabet: #192f28;
 }
 
-body:has(.landing-main) .dex-header {
+body:has(.landing-main) {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+body .dex-header.dex-header-primary {
+    color: var(--ink);
     padding: 10px max(5vw, (100% - 1340px) / 2);
     background: var(--paper);
     border: 0;
     box-shadow: none;
 }
 
-body:has(.landing-main) .dex-logo-link {
+body :is(.dex-header-primary, .landing-footer) .dex-logo-link {
     font-size: 24px;
     letter-spacing: -.05em;
     gap: 0;
 }
 
-body:has(.landing-main) .dex-logo-link img {
+body :is(.dex-header-primary, .landing-footer) .dex-logo-link img {
     width: 52px;
     height: 52px;
 }
 
-body:has(.landing-main) .dex-logo .dex-blue {
+body :is(.dex-header-primary, .landing-footer) .dex-logo .dex-blue {
     color: var(--brand);
 }
 
-body:has(.landing-main) :is(.dex-nav-item, .dex-header-text-btn) {
+.dex-header-primary .dex-nav-item {
+    line-height: 1.35;
+}
+
+body .dex-header-primary :is(.dex-nav-item, .dex-header-text-btn) {
     color: var(--ink);
     background: transparent;
 }
 
-body:has(.landing-main) :is(.dex-nav-item, .dex-header-text-btn):hover {
+body .dex-header-primary :is(.dex-nav-item, .dex-header-text-btn):hover {
     background: var(--field);
     border-radius: 99px;
 }
 
-body:has(.landing-main) .dex-header .dex-nav-item.active {
+body .dex-header-primary .dex-nav-item.active {
     color: var(--brand);
     background: var(--demo);
     border-radius: 99px;
 }
 
-body:has(.landing-main) .dex-header-cta,
+body .dex-header-primary .dex-header-cta,
 .landing-primary {
     background: var(--brand);
     color: var(--paper);
@@ -2613,7 +2623,7 @@ body:has(.landing-main) .dex-header-cta,
     transition: opacity .18s;
 }
 
-body:has(.landing-main) .dex-header-cta:hover,
+body .dex-header-primary .dex-header-cta:hover,
 .landing-primary:hover {
     opacity: .8;
 }
@@ -2836,7 +2846,7 @@ body:has(.landing-main) .dex-header-cta:hover,
 }
 
 @media (max-width: 850px) {
-    body:has(.landing-main) .dex-header {
+    body .dex-header.dex-header-primary {
         padding: 6px 3%;
     }
 
@@ -2853,14 +2863,14 @@ body:has(.landing-main) .dex-header-cta:hover,
 }
 
 @media (max-width: 620px) {
-    body:has(.landing-main) .dex-nav {
+    body .dex-header-primary .dex-nav {
         order: 3;
         width: 100%;
         justify-content: center;
         margin: 0;
     }
 
-    body:has(.landing-main) .dex-header-actions .dex-header-text-btn {
+    body .dex-header-primary .dex-header-actions .dex-header-text-btn {
         display: inline-flex;
     }
 
