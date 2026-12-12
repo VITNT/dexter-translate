@@ -26,9 +26,9 @@ const handOutlines = {
 
 const faqs = [
   {
-    question: "What is Dexter?",
+    question: "What is Dexter Translate?",
     answer:
-      "Dexter is a web app that translates sign language through your camera. It recognizes American Sign Language (ASL) and Cambodian Sign Language (CSL), shows the result as English and Khmer text, can read it aloud, and includes SignDex, a visual dictionary for learning signs."
+      "Dexter Translate is a free web app that turns American Sign Language (ASL) fingerspelling into text using your camera. You can listen to the result or practice ASL and Cambodian Sign Language (CSL) with the SignDex dictionary."
   },
   {
     question: "Which sign languages does Dexter support?",
@@ -42,7 +42,7 @@ const faqs = [
   {
     question: "What is Cambodian Sign Language?",
     answer:
-      "Cambodian Sign Language (CSL) is the sign language used by Deaf communities in Cambodia. Its vocabulary is separate from American Sign Language, so Dexter teaches and recognizes the two languages separately."
+      "Cambodian Sign Language (CSL) is the sign language used by Deaf communities in Cambodia. It has its own vocabulary. In SignDex you can look up a Khmer or English word and see the corresponding CSL sign."
   },
   {
     question: "How can I learn sign language with Dexter?",
@@ -78,7 +78,6 @@ export default function HomePage() {
                 "Text-to-speech",
                 "ASL and CSL visual sign dictionary"
               ],
-              screenshot: absoluteUrl("/opengraph-image"),
               publisher: { "@id": absoluteUrl("/#organization") }
             },
             {
@@ -106,8 +105,8 @@ export default function HomePage() {
                 </span>
               ))}
             </div>
-            <h1>Turn signs into words.</h1>
-            <p>Fingerspell in ASL in front of your camera. Dexter turns each letter into text as you sign.</p>
+            <h1>Translate ASL fingerspelling.</h1>
+            <p>Dexter Translate turns each letter into text in real time using your camera. It’s free to use, with no account required.</p>
             <div className="landing-actions">
               <a className="landing-primary" href={primaryHref}>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3" /><path d="m16 10 6-3v10l-6-3" /></svg>
@@ -154,15 +153,15 @@ export default function HomePage() {
         </section>
 
         <section className="landing-features" aria-labelledby="how-title">
-          <h2 id="how-title">A clearer way to connect</h2>
+          <h2 id="how-title">How Dexter Translate works</h2>
           <div className="landing-feature-grid">
             <article>
-              <h3>Sign naturally</h3>
-              <p>Use the camera already on your phone or computer. Dexter guides your timing as you sign.</p>
+              <h3>Fingerspell a word</h3>
+              <p>Choose ASL Spelling and keep your hand in view. Follow the camera prompts for each letter.</p>
             </article>
             <article>
-              <h3>Understand instantly</h3>
-              <p>See recognized signs become clear English and Khmer, with context-aware interpretation.</p>
+              <h3>Check the text</h3>
+              <p>Review the letters as they appear, then use the speaker button to hear the result.</p>
             </article>
             <article>
               <h3>Build confidence</h3>
@@ -184,14 +183,14 @@ export default function HomePage() {
         </section>
 
         <section className="landing-cta-band">
-          <h2>Make every conversation count.</h2>
+          <h2>Try fingerspelling your name.</h2>
           <a className="landing-primary" href={primaryHref}>{primaryLabel}</a>
         </section>
       </main>
       <footer className="landing-footer">
         <a className="dex-logo dex-logo-link" href="/"><img className="dex-logo-light" src="/logo.png" alt="" width="48" height="48" /><img className="dex-logo-dark" src="/logo-dark.png" alt="" width="48" height="48" /><span className="dex-blue">Dexter</span></a>
-        <p>Sign language translation and learning for more inclusive conversations.</p>
-        <nav aria-label="Footer navigation"><a href="/translate">Translate</a><a href="/learn?lang=asl">Learn ASL</a><a href="/learn?lang=csl">Learn CSL</a></nav>
+        <p>Dexter Translate</p>
+        <nav aria-label="Footer navigation"><a href="/asl-translator">ASL translator</a><a href="/asl-alphabet">ASL alphabet</a><a href="/cambodian-sign-language">Learn CSL</a><a href="/how-it-works">How it works</a><a href="/about">About</a></nav>
       </footer>
     </>
   );

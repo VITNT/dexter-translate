@@ -3,7 +3,7 @@ import TranslatorRuntime from "../../components/TranslatorRuntime";
 
 export const metadata = {
   title: "Translate signs",
-  description: "Translate ASL and Cambodian Sign Language from your camera.",
+  description: "Use your camera to turn ASL fingerspelling into text. ASL and CSL word recognition are in development.",
   robots: { index: false, follow: false }
 };
 

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Dexter: real-time sign language translator for ASL and Cambodian Sign Language";
+export const alt = "Dexter Translate with ASL fingerspelling and ASL and CSL dictionaries";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,13 +26,13 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
           <img src={logoSrc} width={132} height={132} alt="" />
-          <div style={{ fontSize: 96, fontWeight: 700, color: "#1a73e8", letterSpacing: -3 }}>Dexter</div>
+          <div style={{ fontSize: 96, fontWeight: 700, color: "#1a73e8", letterSpacing: -3 }}>Dexter Translate</div>
         </div>
         <div style={{ marginTop: 44, fontSize: 60, fontWeight: 700, letterSpacing: -2, lineHeight: 1.1 }}>
-          Real-time sign language translation
+          ASL fingerspelling to text
         </div>
         <div style={{ marginTop: 24, fontSize: 32, color: "#5f6b7a" }}>
-          American and Cambodian Sign Language, in your browser
+          Explore ASL and Cambodian Sign Language dictionaries
         </div>
       </div>
     ),

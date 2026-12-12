@@ -29,7 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { signId } = await params;
   const { entry, language } = getSign(signId);
-  const title = `${signMeaning(entry)} | SignDex ${language.toUpperCase()}`;
+  const title = `${signTitle(entry, language)} | Dexter Translate`;
   const description = signDescription(entry, language);
   const path = `/learn/${entry.id}`;
   const firstImage = entry.media.find((item) => item.type === "image");
@@ -97,6 +97,11 @@ export default async function SignDetailPage({ params }) {
           {entry.translation && <p className="sign-detail-translation">{entry.translation}</p>}
           <p className="sign-detail-summary">{signDescription(entry, language)}</p>
 
+          {isCsl && (
+            <p className="sign-detail-summary" lang="km">
+              រៀនភាសាសញ្ញាកម្ពុជា។ {videos.length ? "មើលវីដេអូ" : "មើលរូបភាព"} ហើយអនុវត្តសញ្ញាសម្រាប់ពាក្យ «{entry.word}»។
+            </p>
+          )}
           <ul className="sign-detail-grid" aria-label="Sign demonstrations">
             {videos.map((item, index) => (
               <li key={item.src}>
@@ -121,6 +126,9 @@ export default async function SignDetailPage({ params }) {
               </li>
             ))}
           </ul>
+          <p><a href={isCsl ? "/cambodian-sign-language" : "/asl-alphabet"}>
+            {isCsl ? "Practice everyday Cambodian Sign Language" : "Practice the ASL alphabet"}
+          </a></p>
         </article>
       </main>
     </>

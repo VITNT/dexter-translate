@@ -24,7 +24,7 @@ const cslVideo = (file, { width = 720, height = 1280, signer } = {}) =>
   video(`${CSL_MEDIA_BASE_URL}/${file}`, { width, height, signer });
 
 const cslWords = [
-  { id: "csl-1", word: "កម្ពុជា", media: [image("/images/csl/កម្ពុជា.gif")] },
+  { id: "csl-1", word: "កម្ពុជា", translation: "Cambodia", media: [image("/images/csl/កម្ពុជា.gif")] },
   { id: "csl-2", word: "ត្រូវ", translation: "Right, correct", aliases: ["right", "correct"], media: [cslVideo("right_correct.mp4"), image("/images/csl/ត្រូវ.gif")] },
   { id: "csl-3", word: "ឆ្ងាញ់", translation: "Delicious", aliases: ["tasty"], media: [cslVideo("delicious.mp4"), image("/images/csl/ឆ្ងាញ់.gif")] },
   { id: "csl-4", word: "អរគុណ", translation: "Thank you", aliases: ["thanks"], media: [cslVideo("thank_you.mp4"), image("/images/csl/អរគុណ.gif")] },
@@ -32,9 +32,9 @@ const cslWords = [
   { id: "csl-6", word: "មនុស្សថ្លង់", translation: "Deaf people", aliases: ["deaf"], media: [cslVideo("deaf_people.mp4", { width: 600 }), image("/images/csl/reference/form_aa.jpg")] },
   { id: "csl-7", word: "មនុស្សស្តាប់លឺ", translation: "Hearing people", aliases: ["hearing"], media: [cslVideo("hearing_people.mp4", { width: 460 }), image("/images/csl/reference/form_ab.jpg")] },
   { id: "csl-8", word: "ផឹកទឹក", translation: "Drink water", aliases: ["drink"], media: [cslVideo("drink_water_1.mp4"), image("/images/csl/reference/form_ac.jpg")] },
-  { id: "csl-9", word: "សុំធ្វើម្តងទៀត", media: [image("/images/csl/reference/form_u.jpg")] },
-  { id: "csl-10", word: "ត្រឹមត្រូវ", media: [image("/images/csl/reference/form_v.jpg")] },
-  { id: "csl-11", word: "ចងចាំ", media: [image("/images/csl/reference/form_x.jpg")] },
+  { id: "csl-9", word: "សុំធ្វើម្តងទៀត", translation: "Please repeat", media: [image("/images/csl/reference/form_u.jpg")] },
+  { id: "csl-10", word: "ត្រឹមត្រូវ", translation: "Correct", media: [image("/images/csl/reference/form_v.jpg")] },
+  { id: "csl-11", word: "ចងចាំ", translation: "Remember", media: [image("/images/csl/reference/form_x.jpg")] },
   { id: "csl-12", word: "អាយុ", translation: "Age", aliases: ["how old"], media: [cslVideo("age.mp4", { width: 504 })] },
   { id: "csl-13", word: "ទះដៃ", translation: "Clap hands", aliases: ["clap", "applause"], media: [cslVideo("clap_hands.mp4")] },
   { id: "csl-14", word: "អបអរសាទរ", translation: "Congratulations", aliases: ["congrats"], media: [cslVideo("congratulations.mp4")] },

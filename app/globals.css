@@ -2162,6 +2162,7 @@ body.dark-mode .dex-logo-dark {
 
 .landing-footer nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
 }
 

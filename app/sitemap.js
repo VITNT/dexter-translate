@@ -1,3 +1,4 @@
+import { guides } from "../lib/guides";
 import { signDictionary } from "../client/sign-dictionary";
 import { absoluteUrl } from "../lib/site";
 
@@ -29,6 +30,7 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.8
     },
+    ...Object.keys(guides).map((slug) => ({ url: absoluteUrl(`/${slug}`) })),
     ...signPages
   ];
 }

@@ -5,6 +5,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "dexter-translate\\.vercel\\.app" }],
+        destination: "https://dexter.visott.com/:path*",
+        permanent: true
+      },
+      {
         source: "/index.html",
         destination: "/",
         permanent: true
