@@ -1,17 +1,29 @@
-@import url("https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Manrope:wght@200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400..800&display=swap");
 
 :root {
-    --font-manrope: "Manrope";
+    --font-inter: "Inter";
     --font-battambang: "Battambang";
 }
 
 body {
-    --dex-font-sans: var(--font-manrope), var(--font-battambang), sans-serif;
+    /* Inter for all English text; Battambang only renders Khmer, which Inter lacks. */
+    --dex-font-sans: var(--font-inter), var(--font-battambang), sans-serif;
     background-color: #f8f9fa;
     color: #3c4043;
     margin: 0;
     text-align: left;
     font-family: var(--dex-font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong {
+    font-weight: 600;
 }
 
 button,
@@ -195,14 +207,14 @@ textarea {
 
 .capture-countdown span {
     font-size: clamp(88px, 22vw, 160px);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 0.9;
 }
 
 .capture-countdown small {
     margin-top: 14px;
     font-size: clamp(16px, 3vw, 24px);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.04em;
 }
 
@@ -253,7 +265,7 @@ textarea {
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .capture-guide-indicator {
@@ -520,7 +532,7 @@ canvas {
 .translation-language {
     color: #5f6368;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -857,7 +869,7 @@ canvas {
     margin: 0 0 12px;
     color: #202124;
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .dictionary-previews {
@@ -1054,7 +1066,7 @@ canvas {
 
 .flashcard-text {
     font-size: clamp(28px, 4vw, 48px);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .flashcard-hint {
@@ -1079,7 +1091,7 @@ canvas {
     align-items: center;
     gap: 10px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: #5f6368;
     cursor: pointer;
     user-select: none;
@@ -1233,7 +1245,7 @@ canvas {
     background: #e8f0fe;
     color: #185abc;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
 }
 
@@ -1294,7 +1306,7 @@ canvas {
     min-block-size: 36px;
     color: var(--sign-link);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -1439,7 +1451,7 @@ canvas {
     background: var(--sign-surface);
     color: var(--sign-text);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -1460,7 +1472,7 @@ canvas {
 
 .sign-detail-caption {
     padding: 8px 4px 4px;
-    font-weight: 700;
+    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
@@ -2032,7 +2044,7 @@ body.dark-mode .dropdown-item.active {
     gap: 9px;
     color: inherit;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .dex-logo-link img {
@@ -2061,7 +2073,7 @@ body.dark-mode .dropdown-item.active {
     border-radius: 999px;
     font: inherit;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 }
@@ -2428,7 +2440,7 @@ body.dark-mode .dropdown-item.active {
 .landing-footer nav a {
     color: #596376;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -2483,7 +2495,7 @@ body.dark-mode .dropdown-item.active {
     gap: 7px;
     color: #354052;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .auth-field input {
@@ -2538,7 +2550,7 @@ body.dark-mode .dropdown-item.active {
     border-radius: 999px;
     font: inherit;
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 }
@@ -2569,7 +2581,7 @@ body.dark-mode .dropdown-item.active {
 
 .auth-switch a {
     color: #1a73e8;
-    font-weight: 800;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -2587,7 +2599,7 @@ body.dark-mode .dropdown-item.active {
     background: #e8f0fe;
     color: #1a73e8;
     font-size: 25px;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .account-divider {
