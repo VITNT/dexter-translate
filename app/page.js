@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import StructuredData from "../components/StructuredData";
 import { signDictionary } from "../client/sign-dictionary";
-import { absoluteUrl, siteDescription, siteName, siteTitle, siteUrl } from "../lib/site";
+import { absoluteUrl, siteDescription, siteName, siteTitle, siteUrl, socialLinks } from "../lib/site";
 
 export const metadata = {
   title: {
@@ -191,7 +191,7 @@ export default function HomePage() {
       <footer className="landing-footer">
         <a className="dex-logo dex-logo-link" href="/"><img className="dex-logo-light" src="/logo.png" alt="" width="48" height="48" /><img className="dex-logo-dark" src="/logo-dark.png" alt="" width="48" height="48" /><span className="dex-blue">Dexter</span></a>
         <p>Dexter Translate</p>
-        <nav aria-label="Footer navigation"><a href="/asl-translator">ASL translator</a><a href="/asl-alphabet">ASL alphabet</a><a href="/cambodian-sign-language">Learn CSL</a><a href="/how-it-works">How it works</a><a href="/about">About</a></nav>
+        <nav aria-label="Footer navigation"><a href="/asl-translator">ASL translator</a><a href="/asl-alphabet">ASL alphabet</a><a href="/cambodian-sign-language">Learn CSL</a><a href="/how-it-works">How it works</a><a href="/about">About</a>{socialLinks.map((link) => <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer me">{link.name}</a>)}</nav>
       </footer>
     </>
   );

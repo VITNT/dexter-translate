@@ -6,7 +6,8 @@ import {
   siteDescription,
   siteName,
   siteTitle,
-  siteUrl
+  siteUrl,
+  socialLinks
 } from "../lib/site";
 
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
@@ -61,7 +62,8 @@ const siteStructuredData = {
       name: siteName,
       alternateName: siteAlternateName,
       url: siteUrl.toString(),
-      logo: absoluteUrl("/logo.png")
+      logo: absoluteUrl("/logo.png"),
+      sameAs: socialLinks.map((link) => link.url)
     },
     {
       "@type": "WebSite",
