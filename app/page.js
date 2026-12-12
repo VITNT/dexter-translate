@@ -88,64 +88,44 @@ export default function HomePage() {
       <Header activePage="home" />
       <main className="landing-main">
         <section className="landing-hero">
-          <div className="landing-hero-copy">
-            <div className="landing-eyebrow"><span /> Communication without barriers</div>
-            <h1>Turn signs into words, <em>in real time.</em></h1>
-            <p className="landing-lede">
-              Dexter recognizes American and Cambodian Sign Language through your camera,
-              then helps you understand, speak, and learn the result.
-            </p>
-            <div className="landing-actions">
-              <a className="landing-primary" href={primaryHref}>{primaryLabel}</a>
-            </div>
-            <div className="landing-trust">
-              <span><b>Browser-first</b> recognition</span>
-              <span><b>ASL + CSL</b> support</span>
-              <span><b>No account</b> required</span>
-            </div>
+          <h1>
+            Turn signs into words in real time.
+            <span>American and Cambodian Sign Language.</span>
+          </h1>
+          <div className="landing-actions">
+            <a className="landing-primary" href={primaryHref}>{primaryLabel}</a>
+            <a className="landing-secondary" href="/learn?lang=asl">Browse SignDex</a>
           </div>
 
-          <div className="landing-demo" aria-label="Preview of Dexter sign translation">
-            <div className="landing-demo-top">
-              <span className="landing-live-dot" /> Product demo
-              <span className="landing-demo-language">Dexter</span>
-            </div>
-            <div className="landing-camera">
-              <video
-                className="landing-demo-video"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                preload="metadata"
-                aria-label="Demo of Dexter sign translation"
-              >
-                <source src="/videos/landing-demo.mp4" type="video/mp4" />
-                Your browser does not support embedded video.
-              </video>
-            </div>
+          <div className="landing-demo">
+            <video
+              className="landing-demo-video"
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              preload="metadata"
+              aria-label="Demo of Dexter sign translation"
+            >
+              <source src="/videos/landing-demo.mp4" type="video/mp4" />
+              Your browser does not support embedded video.
+            </video>
           </div>
         </section>
 
-        <section className="landing-feature-strip" aria-labelledby="how-title">
-          <div className="landing-section-heading">
-            <span>Simple by design</span>
-            <h2 id="how-title">A clearer way to connect</h2>
-          </div>
+        <section className="landing-features" aria-labelledby="how-title">
+          <h2 id="how-title">A clearer way to connect</h2>
           <div className="landing-feature-grid">
             <article>
-              <div className="feature-number">01</div>
               <h3>Sign naturally</h3>
               <p>Use the camera already on your phone or computer. Dexter guides your timing as you sign.</p>
             </article>
             <article>
-              <div className="feature-number">02</div>
               <h3>Understand instantly</h3>
               <p>See recognized signs become clear English and Khmer, with context-aware interpretation.</p>
             </article>
             <article>
-              <div className="feature-number">03</div>
               <h3>Build confidence</h3>
               <p>Practice with visual dictionaries and flashcards for both ASL and Cambodian Sign Language.</p>
             </article>
@@ -165,11 +145,8 @@ export default function HomePage() {
         </section>
 
         <section className="landing-cta-band">
-          <div>
-            <span>Ready when you are</span>
-            <h2>Make every conversation count.</h2>
-          </div>
-          <a href={primaryHref}>{primaryLabel} <span aria-hidden="true">→</span></a>
+          <h2>Make every conversation count.</h2>
+          <a className="landing-primary" href={primaryHref}>{primaryLabel}</a>
         </section>
       </main>
       <footer className="landing-footer">
