@@ -1,57 +1,97 @@
 .landing-main.guide {
     max-width: 760px;
     text-align: start;
-    margin: clamp(36px, 7vw, 92px) auto;
-    line-height: 1.7;
+    margin: clamp(36px, 5vw, 72px) auto;
+    line-height: 1.65;
     font-size: 17px;
 }
+
+.guide article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
 .guide h1, .guide h2 {
+    margin: 0;
     text-wrap: balance;
     letter-spacing: -.035em;
     line-height: 1.15;
 }
+
 .guide h1 {
-    font-size: clamp(36px, 5vw, 58px);
-    margin: 0 0 20px;
+    font-size: clamp(34px, 5vw, 48px);
 }
+
 .guide h2 {
-    margin: 42px 0 12px;
-    font-size: 26px;
+    margin-top: 24px;
+    font-size: clamp(23px, 3vw, 28px);
 }
+
+.guide article > p {
+    font-size: 16px;
+}
+
 .guide article > p:first-of-type {
-    color: var(--muted);
-    font-size: 20px;
+    font-size: clamp(17px, 2vw, 19px);
+    line-height: 1.55;
 }
+
+.guide .landing-primary {
+    justify-self: start;
+    margin-block-start: 8px;
+}
+
 .guide a:not(.landing-primary) {
     color: var(--brand);
-    text-underline-offset: 4px;
+    text-decoration: none;
 }
+
+.guide a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
 .guide nav {
     display: grid;
-    gap: 10px;
+    justify-items: start;
+    gap: 12px;
     padding-top: 28px;
-    margin-top: 52px;
+    margin-top: 48px;
     border-top: 1px solid var(--line);
 }
-.guide li {
-    margin-block: 10px;
+
+.guide :is(ul, ol) {
+    margin: 0;
+    padding-inline-start: 1.4em;
 }
+
+.guide li + li {
+    margin-top: 10px;
+}
+
 .guide-alphabet {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(clamp(80px, 11vw, 88px), 1fr));
     gap: 12px;
+    margin-top: 12px;
 }
+
 .guide-alphabet a {
     display: grid;
     justify-items: center;
-    background: white;
+    gap: 8px;
+    background: var(--field);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 10px;
+    padding: 12px 8px 10px;
+    font-weight: 500;
 }
-.guide .guide-alphabet a:not(.landing-primary) {
-    color: #0966d8;
+
+.guide-alphabet a:hover {
+    border-color: var(--brand);
 }
+
 .guide-alphabet img {
     object-fit: contain;
     width: 100%;
