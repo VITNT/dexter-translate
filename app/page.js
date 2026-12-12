@@ -18,10 +18,11 @@ const aslWordCount = signDictionary.asl.length - aslLetterCount;
 const cslSignCount = signDictionary.csl.length;
 
 const handOutlines = {
-  H: "M43 59h17l-2-15c-1-11-8-18-19-20l-25-2c-5 0-6 4-4 7H7c-5 0-5 7 0 7l19 1-3 1c-4 2-2 8 2 7-2 3 0 7 4 7l10 1c3 0 4 3 4 6ZM10 29l23 2M25 45l9-1M26 37l5 1m14-6c-5-3-9-2-12 2l-3 5c-2 4 3 7 6 4l4-4",
+  D: "M21 59h25c-2-10 6-16 3-25l-4-8-2-19c-1-6-9-5-9 1l1 21-3-9c-2-6-10-4-9 1l1 4c-3-5-10-2-8 4-4-2-8 1-7 6l3 9c2 6 8 9 9 15ZM10 32l4 5c3 3 8 0 6-4l-4-4m4 4 2 2c4 4 9 0 6-5l-4-5m4 5c2 3 5 3 7-1m10 7-10-6c-5-2-8 5-3 8l6 4",
   E: "M19 59h26c0-8 6-13 6-23 0-5-2-9-6-12V15c0-7-9-7-9 0v7-9c0-7-9-7-9 0v10-6c0-7-9-7-9 0v10-4c0-6-8-6-8 0v10c0 11 9 17 9 26ZM10 30c0 6 8 6 8 0v-3m0 1c0 7 9 7 9 0v-5m0 2c0 7 9 7 9 0v-3m9 2-15 5c-5 2-3 9 2 8l7-1",
-  L: "M18 59h21c0-6 2-9 7-13l12-10c4-4 0-9-5-7l-15 7V9c0-7-9-7-9 0v21-4c0-6-8-6-8 0v8-4c0-6-8-6-8 0v8-3c0-6-8-6-8 0v3c0 9 13 13 13 21ZM5 37l3 5c3 5 10 1 7-4l-2-4m2 4c3 5 10 1 7-4l-1-2m1 2c3 5 10 1 7-4",
-  O: "M17 59h22c0-10 10-15 10-27V19c0-3-2-5-5-5l-5-3c-2-1-4-1-7-1h-6c-4 0-6 2-8 6l-6 12c-5 11 5 19 5 31ZM44 14c1 6-4 7-7 6l-7-2c-2 0-4 1-6 3l-9 12m8-3 7-5 6 2c4 1 6-3 4-7m-1 7c-1 10-11 12-12 0"
+  X: "M19 59h24c-1-9 8-15 8-26 0-5-2-9-9-10v-8l5-1c6-1 4-9-1-9l-8 1c-4 1-6 3-6 7v6c-4-2-9 0-10 5-4-1-7 1-7 5-4 0-7 4-5 9 2 8 10 13 9 21ZM32 19l5 7M22 24l5 3 6 11c3 5 10 2 8-4M15 29l5 3 5 9c3 5 10 1 7-5M11 36l5 1 3 5c2 3 5 2 6-1M42 23l-5 1c-5 1-4 8 1 9l6 1",
+  T: "M18 59h26c-1-10 8-17 7-28l-2-6 4-10c2-6-5-9-9-5l-1 2V7c0-6-7-5-9 0-6-2-10 3-9 10-5-4-11 1-10 6-5-1-8 5-7 12 1 9 10 15 10 24ZM34 7c4 2 4 8 4 16l1 5c1 6-7 8-9 2l-5-13m18-5-5 11m11 2-2 3c-2 5-9 3-8-2M15 23l6 12c2 5 10 3 8-3l-1-6M9 28l5 6c2 2 5 2 6-1",
+  R: "M19 59h25c0-10 7-15 6-25l-6-14-1-12c0-6-7-6-8-1l-1 5-2-2c-4-4-10 0-7 5l4 7-1 6c-2-6-10-5-10 1-4-3-10 1-8 7l3 9c2 5 6 7 6 14ZM34 12l10 15m-15-5 5 8M18 29l4 8c3 5 10 2 8-3l-2-6M11 37l4 5c3 3 8 0 7-5m24-7-12-1c-6 0-6 8-1 9l7 1"
 };
 
 const faqs = [
@@ -95,8 +96,8 @@ export default function HomePage() {
       <main className="landing-main">
         <section className="landing-hero">
           <div className="landing-intro">
-            <div className="landing-greeting" role="img" aria-label="Hello fingerspelled in ASL">
-              {Array.from("HELLO", (letter, index) => (
+            <div className="landing-greeting" role="img" aria-label="Dexter fingerspelled in ASL">
+              {Array.from("DEXTER", (letter, index) => (
                 <span key={index}>
                   <svg viewBox="0 0 64 64" aria-hidden="true">
                     <path d={handOutlines[letter]} />
@@ -105,7 +106,7 @@ export default function HomePage() {
                 </span>
               ))}
             </div>
-            <h1>Translate ASL fingerspelling.</h1>
+            <h1>Translate ASL and CSL.</h1>
             <p>Dexter Translate turns each letter into text in real time using your camera. It’s free to use, with no account required.</p>
             <div className="landing-actions">
               <a className="landing-primary" href={primaryHref}>

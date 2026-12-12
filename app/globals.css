@@ -2655,7 +2655,7 @@ body .dex-header-primary .dex-header-cta:hover,
 
 .landing-greeting svg {
     display: block;
-    width: clamp(46px, 5.5vw, 78px);
+    width: min(12.5vw, clamp(46px, 5.5vw, 78px));
     height: auto;
     stroke-width: 2.2;
     margin-bottom: 10px;
