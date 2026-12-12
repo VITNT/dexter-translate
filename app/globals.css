@@ -310,8 +310,9 @@ textarea {
     100% { transform: translateX(260%); }
 }
 
-video,
-canvas {
+.video-container video,
+.video-container canvas,
+.dict-media-frame video {
     position: absolute;
     top: 0;
     left: 0;
@@ -325,7 +326,7 @@ canvas {
     transform: scaleX(-1);
 }
 
-canvas {
+.video-container canvas {
     z-index: 10;
     pointer-events: none;
 }
