@@ -2098,7 +2098,6 @@ body.dark-mode .dropdown-item.active {
     padding: 0 17px;
     background: #1a73e8;
     color: #fff;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, .2);
 }
 
 .dex-header-cta:hover {
@@ -2559,7 +2558,6 @@ body.dark-mode .dropdown-item.active {
 .account-primary {
     background: #1a73e8;
     color: #fff;
-    box-shadow: 0 8px 20px rgba(26, 115, 232, .2);
 }
 
 .auth-submit:hover,
