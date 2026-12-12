@@ -38,7 +38,8 @@ export default function HeaderClient({ activePage, user }) {
   return (
     <header className="dex-header">
       <a className="dex-logo dex-logo-link" href="/" aria-label="Dexter home">
-        <img src="/logo.png" alt="" width="64" height="64" />
+        <img className="dex-logo-light" src="/logo.png" alt="" width="64" height="64" />
+        <img className="dex-logo-dark" src="/logo-dark.png" alt="" width="64" height="64" />
         <span className="dex-blue">Dexter</span>
       </a>
       <nav className="dex-nav" aria-label="Primary navigation">

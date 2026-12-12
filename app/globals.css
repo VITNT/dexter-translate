@@ -2052,6 +2052,15 @@ body.dark-mode .dropdown-item.active {
     border-radius: 10px;
 }
 
+.dex-logo-dark,
+body.dark-mode .dex-logo-light {
+    display: none;
+}
+
+body.dark-mode .dex-logo-dark {
+    display: block;
+}
+
 .dex-header-actions {
     display: flex;
     align-items: center;
