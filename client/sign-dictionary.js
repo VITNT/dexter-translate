@@ -86,7 +86,17 @@ const cslWords = [
   { id: "csl-58", word: "ភ្ជាប់ពាក្យ", translation: "Engaged", aliases: ["engage", "engagement"], media: [familyVideo("engage.mp4")] },
   { id: "csl-59", word: "រៀបការ", translation: "Married", aliases: ["marry", "wedding", "រៀបអាពាហ៍ពិពាហ៍"], media: [familyVideo("married.mp4")] },
   { id: "csl-60", word: "លែងលះ", translation: "Divorce", aliases: ["divorced"], media: [familyVideo("divorce.mp4")] },
-  { id: "csl-61", word: "មានផ្ទៃពោះ", translation: "Pregnant", aliases: ["pregnancy", "ពពោះ"], media: [familyVideo("pregnant.mp4")] }
+  { id: "csl-61", word: "មានផ្ទៃពោះ", translation: "Pregnant", aliases: ["pregnancy", "ពពោះ"], media: [familyVideo("pregnant.mp4")] },
+  { id: "csl-62", word: "បង្រៀន", translation: "Teach", aliases: ["teaching"], media: [cslVideo("teach.mp4")] },
+  { id: "csl-63", word: "រៀន", translation: "Learn", aliases: ["learning"], media: [cslVideo("learn.mp4")] },
+  { id: "csl-64", word: "សិក្សា", translation: "Study", aliases: ["studying"], media: [cslVideo("study.mp4")] },
+  { id: "csl-65", word: "បន្ទប់រៀន", translation: "Classroom", aliases: ["class"], media: [cslVideo("classroom.mp4")] },
+  { id: "csl-66", word: "ភាសា", translation: "Language", aliases: [], media: [cslVideo("language.mp4")] },
+  { id: "csl-67", word: "គ្រូបង្រៀន", translation: "Teacher", aliases: ["គ្រូ"], media: [cslVideo("teacher.mp4")] },
+  { id: "csl-68", word: "សិស្ស", translation: "Student", aliases: ["pupil"], media: [cslVideo("student.mp4")] },
+  { id: "csl-69", word: "មិនចង់", translation: "Don't want", aliases: ["do not want"], media: [cslVideo("dont_want.mp4")] },
+  { id: "csl-70", word: "មិនចូលចិត្ត", translation: "Don't like", aliases: ["do not like", "dislike"], media: [cslVideo("dont_like.mp4")] },
+  { id: "csl-71", word: "ចាស់", translation: "Old", aliases: ["elderly"], media: [cslVideo("old.mp4")] }
 ].map((entry) => ({
   category: "CSL",
   aliases: [],
