@@ -14,7 +14,7 @@ test("SignDex preserves the ASL catalog and the CSL reference and video sets", (
     "ASL must include all 26 fingerspelling letters."
   );
   assert.ok(signDictionary.asl.length >= 29, "ASL must include word demonstrations as well as letters.");
-  assert.equal(signDictionary.csl.length, 71, "CSL must contain the 11 original references plus the 60 bucket-only video signs.");
+  assert.equal(signDictionary.csl.length, 86, "CSL must contain the 11 original references plus the 75 bucket-only video signs.");
 
   for (const [language, entries] of Object.entries(signDictionary)) {
     assert.equal(new Set(entries.map((entry) => entry.id)).size, entries.length, `${language} IDs must be unique.`);

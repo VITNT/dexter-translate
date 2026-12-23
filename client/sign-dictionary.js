@@ -96,7 +96,22 @@ const cslWords = [
   { id: "csl-68", word: "សិស្ស", translation: "Student", aliases: ["pupil"], media: [cslVideo("student.mp4")] },
   { id: "csl-69", word: "មិនចង់", translation: "Don't want", aliases: ["do not want"], media: [cslVideo("dont_want.mp4")] },
   { id: "csl-70", word: "មិនចូលចិត្ត", translation: "Don't like", aliases: ["do not like", "dislike"], media: [cslVideo("dont_like.mp4")] },
-  { id: "csl-71", word: "ចាស់", translation: "Old", aliases: ["elderly"], media: [cslVideo("old.mp4")] }
+  { id: "csl-71", word: "ចាស់", translation: "Old", aliases: ["elderly"], media: [cslVideo("old.mp4")] },
+  { id: "csl-72", word: "សមាជិក", translation: "Family member", aliases: ["member", "សមាជិកគ្រួសារ"], media: [cslVideo("family_member.mp4")] },
+  { id: "csl-73", word: "ញាតិសន្តាន", translation: "Relatives", aliases: ["relative", "សាច់ញាតិ"], media: [cslVideo("relatives.mp4")] },
+  { id: "csl-74", word: "មនុស្សប្រុស", translation: "Man", aliases: ["male", "men"], media: [cslVideo("man.mp4")] },
+  { id: "csl-75", word: "ស្ត្រី", translation: "Woman", aliases: ["female", "women", "មនុស្សស្រី"], media: [cslVideo("woman.mp4")] },
+  { id: "csl-76", word: "កូនភ្លោះ", translation: "Twin", aliases: ["twins"], media: [cslVideo("twin.mp4")] },
+  { id: "csl-77", word: "ចៅប្រុស", translation: "Grandson", aliases: ["grandchild"], media: [cslVideo("grandson.mp4")] },
+  { id: "csl-78", word: "ចៅស្រី", translation: "Granddaughter", aliases: ["grandchild"], media: [cslVideo("granddaughter.mp4")] },
+  { id: "csl-79", word: "អ៊ុំប្រុស", translation: "Uncle (older)", aliases: ["uncle", "older uncle", "អ៊ំប្រុស"], media: [cslVideo("uncle_older.mp4")] },
+  { id: "csl-80", word: "ពូ", translation: "Uncle (younger)", aliases: ["uncle", "younger uncle"], media: [cslVideo("uncle_younger.mp4")] },
+  { id: "csl-81", word: "មីង", translation: "Aunt (younger)", aliases: ["aunt", "younger aunt"], media: [cslVideo("aunt_younger.mp4")] },
+  { id: "csl-82", word: "បងប្អូនជីដូនមួយ", translation: "Cousin", aliases: ["cousins"], media: [cslVideo("cousin.mp4")] },
+  { id: "csl-83", word: "ក្មួយស្រី", translation: "Niece", aliases: [], media: [cslVideo("niece.mp4")] },
+  { id: "csl-84", word: "ក្មួយប្រុស", translation: "Nephew", aliases: [], media: [cslVideo("nephew.mp4")] },
+  { id: "csl-85", word: "យាយ", translation: "Grandmother", aliases: ["grandma", "ជីដូន"], media: [cslVideo("grandmother.mp4")] },
+  { id: "csl-86", word: "តា", translation: "Grandfather", aliases: ["grandpa", "ជីតា"], media: [cslVideo("grandfather.mp4")] }
 ].map((entry) => ({
   category: "CSL",
   aliases: [],
