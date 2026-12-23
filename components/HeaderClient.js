@@ -75,6 +75,14 @@ export default function HeaderClient({ activePage, user }) {
             </a>
           </div>
         </div>
+        <a
+          href="https://dexter-aac.vercel.app/"
+          className="dex-nav-item"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          AAC
+        </a>
       </nav>
 
       <div className="dex-header-actions">
