@@ -67,7 +67,7 @@ let cameraToggleBtn = document.getElementById('cameraBtn');
 let pauseToggleBtn = document.getElementById('pauseBtn');
 let activeCameraFacing = "user";
 let isDetecting = false;
-let currentTrackingMode = "asl_letter";
+let currentTrackingMode = document.getElementById("modePicker")?.dataset?.mode || "asl_letter";
 let lastDetectionAt = 0;
 
 // UI elements we update constantly during detection
@@ -544,20 +544,7 @@ function evaluateFingerPose(handLandmarks) {
     return estimation.gestures.reduce((best, candidate) => best.score > candidate.score ? best : candidate);
 }
 
-// mode picker dropdown
-
-window.toggleDropdown = function () {
-    document.getElementById('modeMenu').classList.toggle('show');
-}
-
-window.selectMode = async function (modeId, modeLabel, element) {
-    document.getElementById('currentModeLabel').innerText = modeLabel;
-
-    document.querySelectorAll('.dropdown-item').forEach(item => item.classList.remove('active'));
-    element.classList.add('active');
-
-    document.getElementById('modeMenu').classList.remove('show');
-
+window.selectMode = async function (modeId, modeLabel) {
     currentTrackingMode = modeId;
     lastCslTopGuessDiagnostic = null;
     letterSessionCountdownComplete = false;
@@ -594,18 +581,6 @@ window.selectMode = async function (modeId, modeLabel, element) {
         if (!disposed && generation === modeGeneration) cameraToggleBtn.disabled = false;
     }
 }
-
-// clicking anywhere else closes the dropdown
-window.addEventListener('click', function (event) {
-    // Close the mode picker dropdown if clicking outside
-    if (!event.target.closest('.custom-dropdown')) {
-        let menu = document.getElementById("modeMenu");
-        if (menu && menu.classList.contains('show')) {
-            menu.classList.remove('show');
-        }
-    }
-
-}, { signal: listeners.signal });
 
 window.startCam = async function () {
     if (startingCamera || disposed) return;
@@ -2811,12 +2786,9 @@ function resetInactivity() {
 // Next.js renders the controls without inline event attributes. Bind the same
 // global handlers after this client-only module has initialized.
 cameraToggleBtn.onclick = window.startCam;
-document.getElementById('modeDropdownButton')?.addEventListener('click', window.toggleDropdown, { signal: listeners.signal });
-document.querySelectorAll('[data-mode-id]').forEach(item => {
-    item.addEventListener('click', () => {
-        window.selectMode(item.dataset.modeId, item.dataset.modeLabel, item);
-    }, { signal: listeners.signal });
-});
+window.addEventListener('dexter:mode', event => {
+    window.selectMode(event.detail.id, event.detail.label);
+}, { signal: listeners.signal });
 document.getElementById('flipCameraBtn')?.addEventListener('click', window.flipCam, { signal: listeners.signal });
 document.getElementById('backspaceWordBtn')?.addEventListener('click', window.backspaceWord, { signal: listeners.signal });
 document.getElementById('clearWordBtn')?.addEventListener('click', window.clearWord, { signal: listeners.signal });

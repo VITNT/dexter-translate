@@ -1700,87 +1700,6 @@ body.dark-mode .theme-toggle-btn svg {
     fill: var(--dex-dark-muted);
 }
 
-/* Custom Dropdown (Google Style) */
-.custom-dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-.custom-dropdown-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-family: var(--dex-font-sans);
-    display: inline-flex;
-    align-items: center;
-    transition: background 0.2s;
-}
-
-.custom-dropdown-btn:hover {
-    background: #f1f3f4;
-}
-
-.custom-dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: #ffffff;
-    min-width: 180px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-    /* Google shadow */
-    z-index: 100;
-    border-radius: 8px;
-    padding: 8px 0;
-    top: 40px;
-}
-
-.custom-dropdown-content.show {
-    display: block;
-}
-
-.dropdown-item {
-    color: #3c4043;
-    padding: 10px 16px;
-    font-size: 14px;
-    cursor: pointer;
-    font-family: var(--dex-font-sans);
-    display: flex;
-    align-items: center;
-}
-
-.dropdown-item:hover {
-    background-color: #f1f3f4;
-}
-
-.dropdown-item.active {
-    background-color: #e8f0fe;
-    /* Google light blue active */
-    color: #1a73e8;
-}
-
-/* Dark mode for dropdown */
-body.dark-mode .custom-dropdown-btn:hover {
-    background: var(--dex-dark-raised);
-}
-
-body.dark-mode .custom-dropdown-content {
-    background-color: var(--dex-dark-surface);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-body.dark-mode .dropdown-item {
-    color: var(--dex-dark-text);
-}
-
-body.dark-mode .dropdown-item:hover {
-    background-color: var(--dex-dark-raised);
-}
-
-body.dark-mode .dropdown-item.active {
-    background-color: var(--dex-dark-raised);
-    /* slightly different for dark mode */
-    color: var(--dex-dark-accent);
-}
-
 /* --- RESPONSIVE MOBILE LAYOUT --- */
 @media screen and (max-width: 800px) {
     .dex-main {
@@ -2465,7 +2384,7 @@ body.dark-mode :is(.dex-box-header, .dex-box-footer, .word-panel) {
     border-color: var(--dex-dark-border);
 }
 
-body.dark-mode :is(.speech-language-select, .custom-dropdown-content, .word-select, .auth-field input) {
+body.dark-mode :is(.speech-language-select, .word-select, .auth-field input) {
     background: var(--dex-dark-surface);
     border-color: var(--dex-dark-border);
     color: var(--dex-dark-text);

@@ -1,42 +1,15 @@
-import Header from "./Header";
+import ModePicker from "./ModePicker";
 
 export default async function Translator() {
 
   return (
     <>
-      <Header activePage="translate" />
       <main className="dex-main">
         <h1 className="sr-only">Real-time sign language translator</h1>
         <div className="dex-card-container">
           <section className="dex-box" aria-label="Sign language camera input">
             <div className="dex-box-header">
-              <div className="custom-dropdown" id="modeDropdown">
-                <button id="modeDropdownButton" className="dex-lang-tab active custom-dropdown-btn">
-                  <span id="currentModeLabel">ASL Spelling</span>
-                  <svg
-                    focusable="false"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    width="18px"
-                    height="18px"
-                    style={{ marginLeft: "4px", pointerEvents: "none", verticalAlign: "middle" }}
-                  >
-                    <path d="M7 10l5 5 5-5z" />
-                  </svg>
-                </button>
-                <div className="custom-dropdown-content" id="modeMenu">
-                  <div className="dropdown-item active" data-mode-id="asl_letter" data-mode-label="ASL Spelling">
-                    ASL Spelling
-                  </div>
-                  <div className="dropdown-item" data-mode-id="asl_word" data-mode-label="ASL Words">
-                    ASL Words
-                  </div>
-                  <div className="dropdown-item" data-mode-id="csl_word" data-mode-label="CSL Words">
-                    CSL Words
-                  </div>
-                </div>
-              </div>
+              <ModePicker />
             </div>
             <div className="dex-box-content">
               <div className="video-container">
