@@ -552,7 +552,7 @@ textarea {
     font-weight: 500;
     font-size: 14px;
     padding: 8px 14px;
-    border-radius: 8px;
+    border-radius: 99px;
     transition: background 0.2s, color 0.2s;
     cursor: pointer;
     position: relative;
@@ -1736,26 +1736,6 @@ body.dark-mode .theme-toggle-btn svg {
         font-size: 20px;
     }
 
-    .dex-header {
-        padding: 10px 12px;
-    }
-
-    .dex-nav {
-        margin-left: 12px;
-        gap: 2px;
-    }
-
-    .dex-nav-item {
-        font-size: 13px;
-        padding: 6px 10px;
-    }
-
-    .dex-nav-dropdown-content {
-        left: auto;
-        right: 0;
-        min-width: 160px;
-    }
-
     .dex-logo {
         font-size: 22px;
     }
@@ -1874,16 +1854,6 @@ body.dark-mode .theme-toggle-btn svg {
 
     .flashcard-text {
         font-size: 26px;
-    }
-
-    .dex-nav {
-        margin-left: 8px;
-        gap: 0;
-    }
-
-    .dex-nav-item {
-        font-size: 12px;
-        padding: 6px 8px;
     }
 
     .dex-logo {
@@ -2280,19 +2250,6 @@ body.dark-mode .account-signout {
 }
 
 @media screen and (max-width: 760px) {
-    .dex-header {
-        row-gap: 10px;
-    }
-
-    .dex-header-actions {
-        order: 2;
-    }
-
-    .dex-header-actions .dex-header-text-btn,
-    .dex-header-actions .dex-account-link {
-        display: none;
-    }
-
     .landing-footer {
         grid-template-columns: 1fr;
         text-align: center;
@@ -2305,10 +2262,6 @@ body.dark-mode .account-signout {
 }
 
 @media screen and (max-width: 520px) {
-    .dex-header-cta {
-        display: none;
-    }
-
     .auth-card,
     .account-card {
         padding: 30px 22px;
@@ -2464,13 +2417,11 @@ body .dex-header-primary :is(.dex-nav-item, .dex-header-text-btn) {
 
 body .dex-header-primary :is(.dex-nav-item, .dex-header-text-btn):hover {
     background: var(--field);
-    border-radius: 99px;
 }
 
 body .dex-header-primary .dex-nav-item.active {
     color: var(--brand);
     background: var(--demo);
-    border-radius: 99px;
 }
 
 body .dex-header-primary .dex-header-cta,
@@ -2704,10 +2655,6 @@ body .dex-header-primary .dex-header-cta:hover,
 }
 
 @media (max-width: 850px) {
-    body .dex-header.dex-header-primary {
-        padding: 6px 3%;
-    }
-
     .landing-showcase,
     .landing-feature-grid {
         grid-template-columns: 1fr;
@@ -2720,18 +2667,353 @@ body .dex-header-primary .dex-header-cta:hover,
     }
 }
 
-@media (max-width: 620px) {
-    body .dex-header-primary .dex-nav {
-        order: 3;
+/* Keep the nav and account actions on one row on tablets */
+@media (min-width: 891px) and (max-width: 980px) {
+    .dex-nav {
+        margin-left: 8px;
+        gap: 0;
+    }
+
+    .dex-nav-item {
+        padding-inline: 7px;
+    }
+}
+
+/* Phone and tablet navigation: slim bar with a full-screen menu */
+.dex-menu-button,
+.dex-menu {
+    display: none;
+}
+
+@media (max-width: 890px) {
+    .dex-header {
+        --bar: #fff;
+        --bar-height: 52px;
+        --bar-gutter: clamp(16px, 5vw, 44px);
+        --menu-ink: #191919;
+        --menu-muted: #606060;
+        --menu-ease: cubic-bezier(.4, 0, .2, 1);
+    }
+
+    body.dark-mode .dex-header {
+        --bar: var(--dex-dark-page);
+        --menu-ink: var(--dex-dark-text);
+        --menu-muted: var(--dex-dark-muted);
+    }
+
+    body .dex-header.dex-header {
+        flex-wrap: nowrap;
+        box-sizing: border-box;
+        height: var(--bar-height);
+        padding: 0 var(--bar-gutter);
+        background: color-mix(in srgb, var(--bar) 82%, transparent);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border: 0;
+        box-shadow: none;
+    }
+
+    body .dex-header .dex-logo-link {
+        font-size: 21px;
+    }
+
+    body .dex-header .dex-logo-link img {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* The dark logo has a black background, which would show on the translucent bar */
+    .dex-header .dex-logo-dark {
+        mix-blend-mode: screen;
+    }
+
+    .dex-header .dex-nav,
+    .dex-header-actions > :is(.dex-account-link, .dex-header-text-btn, .dex-header-cta) {
+        display: none;
+    }
+
+    .dex-header-actions {
+        gap: 4px;
+    }
+
+    .dex-menu-button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        /* Line the icon, not its tap area, up with the page gutter */
+        margin-right: -13px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: var(--menu-ink);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body .dex-menu-button.dex-menu-button:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .dex-menu-icon {
+        position: relative;
+        width: 18px;
+        height: 18px;
+    }
+
+    .dex-menu-icon::before,
+    .dex-menu-icon::after {
+        content: "";
+        position: absolute;
+        inset: 8.25px 0 auto;
+        height: 1.5px;
+        border-radius: 1px;
+        background: currentColor;
+        transition: transform .3s var(--menu-ease);
+    }
+
+    .dex-menu-icon::before {
+        transform: translateY(-3.5px);
+    }
+
+    .dex-menu-icon::after {
+        transform: translateY(3.5px);
+    }
+
+    .dex-menu[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dex-menu {
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
         width: 100%;
-        justify-content: center;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
         margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background: var(--bar);
+        color: var(--menu-ink);
+        opacity: 0;
+        transition: opacity .1s linear;
     }
 
-    body .dex-header-primary .dex-header-actions .dex-header-text-btn {
-        display: inline-flex;
+    .dex-menu::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background: none;
     }
 
+    .dex-menu[open]:not([data-closing]) {
+        opacity: 1;
+    }
+
+    .dex-menu-bar {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--bar-height);
+        padding: 0 var(--bar-gutter);
+    }
+
+    .dex-menu[open]:not([data-closing]) .dex-menu-close .dex-menu-icon::before {
+        transform: rotate(45deg);
+    }
+
+    .dex-menu[open]:not([data-closing]) .dex-menu-close .dex-menu-icon::after {
+        transform: rotate(-45deg);
+    }
+
+    .dex-menu svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .dex-menu-back {
+        margin: 0 0 0 -13px;
+        transition: opacity .2s linear;
+    }
+
+    .dex-menu-back[inert] {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .2s linear, visibility .2s;
+    }
+
+    .dex-menu-panels {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .dex-menu-panel {
+        position: absolute;
+        inset: 0;
+        box-sizing: border-box;
+        padding: 12px clamp(32px, 9vw, 72px) calc(32px + env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transition: opacity .24s linear, transform .3s var(--menu-ease);
+    }
+
+    /* Always 1px of scroll: Safari only contains overscroll when content overflows */
+    .dex-menu-panel::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 1px;
+        height: 1px;
+    }
+
+    /* Visibility only transitions on the way out, so a panel can take focus as it enters */
+    .dex-menu-panel[inert] {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .24s linear, transform .3s var(--menu-ease), visibility .3s;
+    }
+
+    .dex-menu-panel ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .dex-menu-panel :is(a, button) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .dex-menu-panel :is(a, button):active {
+        opacity: .6;
+    }
+
+    .dex-menu-links {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -.02em;
+    }
+
+    .dex-menu-links :is(a, button) {
+        min-height: 50px;
+    }
+
+    .dex-menu-links svg {
+        color: var(--menu-muted);
+    }
+
+    .dex-menu-panel .dex-menu-account {
+        margin-top: 28px;
+        color: var(--menu-muted);
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .dex-menu-account :is(a, button) {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 890px) and (prefers-reduced-motion: no-preference) {
+    .dex-menu {
+        clip-path: inset(0 0 100%);
+        transition: clip-path .34s var(--menu-ease), opacity .1s linear .24s;
+    }
+
+    .dex-menu[open]:not([data-closing]) {
+        clip-path: inset(0);
+        transition: clip-path .4s var(--menu-ease), opacity 0s;
+    }
+
+    .dex-menu-root[inert] {
+        transform: translateX(-32px);
+    }
+
+    .dex-menu-sub[inert] {
+        transform: translateX(32px);
+    }
+
+    .dex-menu-root li {
+        transition: opacity .3s linear, transform .4s var(--menu-ease);
+        transition-delay: calc(80ms + var(--i) * 25ms);
+    }
+
+    .dex-menu[data-closing] .dex-menu-root li {
+        transition-delay: 0s;
+        opacity: 0;
+    }
+}
+
+@media (max-width: 890px) and (prefers-reduced-motion: reduce) {
+    .dex-menu-icon::before,
+    .dex-menu-icon::after,
+    .dex-menu-panel,
+    .dex-menu-panel[inert],
+    .dex-menu-back,
+    .dex-menu-back[inert] {
+        transition: none;
+    }
+}
+
+/* Entry states, kept last so they win over the open styles */
+@media (max-width: 890px) {
+    @starting-style {
+        .dex-menu[open]:not([data-closing]) {
+            opacity: 0;
+        }
+    }
+}
+
+@media (max-width: 890px) and (prefers-reduced-motion: no-preference) {
+    @starting-style {
+        .dex-menu[open]:not([data-closing]) {
+            opacity: 1;
+            clip-path: inset(0 0 100%);
+        }
+
+        .dex-menu[open]:not([data-closing]) .dex-menu-close .dex-menu-icon::before {
+            transform: translateY(-3.5px);
+        }
+
+        .dex-menu[open]:not([data-closing]) .dex-menu-close .dex-menu-icon::after {
+            transform: translateY(3.5px);
+        }
+
+        .dex-menu[open] .dex-menu-root li {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+    }
+}
+
+@media (max-width: 620px) {
     .landing-intro {
         grid-template-columns: minmax(0, 1fr);
         padding: 54px 0 72px;
